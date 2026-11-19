@@ -91,7 +91,7 @@
 .bookshelf-vertical {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-6);
   align-items: center;
 }
 .bookshelf-shelf {
@@ -100,16 +100,15 @@
 }
 .shelf-book {
   width: 100%;
-  height: 180px;
+  aspect-ratio: 2/3;
   background-size: cover;
   background-position: center;
   border-radius: var(--radius-lg);
-  position: relative;
   box-shadow: var(--shadow-lg);
   transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 .shelf-book:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px) scale(1.02);
   box-shadow: var(--shadow-xl);
 }
 .shelf-book::before {
@@ -125,43 +124,16 @@
 .shelf-book:hover::before {
   opacity: 1;
 }
-.shelf-book-spine {
-  padding: var(--space-4) var(--space-6);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  height: 100%;
-  background: linear-gradient(90deg, rgba(10, 10, 15, 0.85) 0%, rgba(10, 10, 15, 0.4) 60%, transparent 100%);
-  border-radius: var(--radius-lg);
-}
-.shelf-book-title {
-  font-family: var(--font-serif);
-  font-size: var(--text-xl);
-  font-weight: 700;
-  color: var(--fg-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: var(--space-1);
-}
-.shelf-book-genre {
-  font-size: var(--text-sm);
-  color: var(--accent-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-}
 
-/* --- Books List --- */
+/* --- Books List (Vertical) --- */
 .books-list {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-6);
   margin-top: var(--space-8);
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  @media (min-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  grid-template-columns: 1fr;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
 }
 .book-card {
   background: var(--bg-card);
@@ -174,25 +146,56 @@
     transform: translateY(-4px);
     box-shadow: var(--shadow-md);
   }
-  .book-cover {
+  .book-card-cover {
     height: 280px;
     background-size: cover;
     background-position: center;
   }
-  .book-info {
-    padding: var(--space-4);
+  .book-card-content {
+    padding: var(--space-6);
   }
-  .book-title {
+  .book-card-title {
     font-family: var(--font-serif);
-    font-size: var(--text-lg);
+    font-size: var(--text-xl);
     font-weight: 700;
     color: var(--fg-primary);
     margin-bottom: var(--space-2);
   }
-  .book-genre {
+  .book-card-genre {
+    font-size: var(--text-sm);
+    color: var(--accent-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-4);
+  }
+  .book-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+  .meta-tag {
     font-size: var(--text-xs);
     color: var(--fg-muted);
-    text-transform: uppercase;
+    background: var(--bg-tertiary);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+  }
+  .book-card-desc {
+    color: var(--fg-secondary);
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+  }
+  .book-card-link {
+    font-family: var(--font-serif);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    &:hover {
+      color: var(--accent-secondary);
+    }
   }
 }
 
