@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -53,20 +54,22 @@
                         <a href="#books" class="btn btn--primary">Мои книги</a>
                         <a href="#news" class="btn btn--outline">Новости</a>
                     </div>
-                    <div class="hero-meta" data-reveal>
-                        <div class="meta-item">
-                            <span class="meta-value">2</span>
-                            <span class="meta-label">книги</span>
-                        </div>
-                        <div class="meta-divider" aria-hidden="true"></div>
-                        <div class="meta-item">
-                            <span class="meta-value">24+</span>
-                            <span class="meta-label">глав всего</span>
-                        </div>
-                        <div class="meta-divider" aria-hidden="true"></div>
-                        <div class="meta-item">
-                            <span class="meta-value">2024</span>
-                            <span class="meta-label">дебют</span>
+                    <!-- Bookshelf hero: up to 3 books with spine images and spacing -->
+                    <div class="hero-bookshelf" data-reveal>
+                        <div class="bookshelf-books" id="bookshelf-books">
+                            <div class="bookshelf-book" style="background-image: url('img/niko-cover.jpg');" data-book="niko">
+                                <div class="book-spine-inner">
+                                    <span class="book-spine-label">НИКО</span>
+                                    <span class="book-spine-genre">Киберпанк</span>
+                                </div>
+                            </div>
+                            <div class="bookshelf-gap"></div>
+                            <div class="bookshelf-book" style="background-image: url('img/pis-cover.png');" data-book="pis">
+                                <div class="book-spine-inner">
+                                    <span class="book-spine-label">Пистаельский рубеж</span>
+                                    <span class="book-spine-genre">Психологический триллер</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -107,7 +110,8 @@
                     <p class="section-desc">Два мира, две истории. Выбирай, в какой погрузиться сегодня.</p>
                 </header>
 
-                <div class="books-grid">
+                <!-- Vertical list of books -->
+                <div class="books-list" data-reveal>
                     <!-- Book 1: NIKO -->
                     <article class="book-card featured" data-book="niko" data-reveal>
                         <div class="book-card-cover" style="background-image: url('img/niko-cover.jpg')">
@@ -125,12 +129,6 @@
                                 <span class="meta-tag">~10 ч чтения</span>
                             </div>
                             <p class="book-card-desc">Николос — музыкант на пике славы, чей мир рушится за один понедельник. Договор с лейблом разорван, а в баре он узнаёт: его успехи — не его заслуга. Ночь заканчивается аварией, где Николос видит своё тело на асфальте. Затем — бетонная лестница в небо, пентхаус с постерами НИКО и белые ангельские крылья.</p>
-                            <div class="book-card-tags">
-                                <span class="tag">#киберпанк</span>
-                                <span class="tag">#дуальность</span>
-                                <span class="tag">#Броуксвил</span>
-                                <span class="tag">#Вознесение</span>
-                            </div>
                             <a href="#book-niko" class="book-card-link">Подробнее <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
@@ -152,12 +150,6 @@
                                 <span class="meta-tag">fb2 доступен</span>
                             </div>
                             <p class="book-card-desc">Итан — писатель, которого издательства не принимают. В баре он встречает загадочного немца Касторпа, который меняет его восприятие литературы и самой жизни. Ночь в Вашингтоне, «Кровавая Мэри», разговоры о Диккенсе и Твене, и внезапная встреча с фурой на пешеходном переходе. История о том, что происходит, когда система решает проверить тебя на прочность.</p>
-                            <div class="book-card-tags">
-                                <span class="tag">#психологический_триллер</span>
-                                <span class="tag">#Вашингтон</span>
-                                <span class="tag">#писательство</span>
-                                <span class="tag">#fb2</span>
-                            </div>
                             <a href="#book-pis" class="book-card-link">Подробнее <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
@@ -206,12 +198,6 @@
                                     <dd>docx, fb2 (на запросе)</dd>
                                 </div>
                             </dl>
-                            <div class="book-tags">
-                                <span class="tag">#киберпанк</span>
-                                <span class="tag">#дуальность</span>
-                                <span class="tag">#Броуксвил</span>
-                                <span class="tag">#Вознесение</span>
-                            </div>
                         </div>
                     </article>
 
@@ -333,12 +319,6 @@
                                     <dd>docx, fb2 (доступен для скачивания)</dd>
                                 </div>
                             </dl>
-                            <div class="book-tags">
-                                <span class="tag">#психологический_триллер</span>
-                                <span class="tag">#Вашингтон</span>
-                                <span class="tag">#писательство</span>
-                                <span class="tag">#fb2</span>
-                            </div>
                         </div>
                     </article>
 
@@ -406,48 +386,16 @@
                     <p class="section-desc">Будь в курсе: новые книги, анонсы, мероприятия и эксклюзивные материалы.</p>
                 </header>
 
-                <div class="news-grid" id="news-grid">
-                    <article class="news-card featured" data-reveal>
-                        <div class="news-badge">ГЛАВНОЕ</div>
-                        <div class="news-image" style="background-image: url('img/author.jpg')"></div>
-                        <div class="news-content">
-                            <time class="news-date" datetime="2024-11-15">15 ноября 2024</time>
-                            <h3>Релиз полной версии «НИКО»</h3>
-                            <p>После двух лет работы и бесчисленных переработок роман наконец увидел свет. Все 24 главы, эпилог и бонусные материалы доступны для чтения. История Николоса завершена — но закончилась ли она на самом деле?</p>
-                            <a href="#book-niko" class="news-link">Читать анонс <span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
-
-                    <article class="news-card" data-reveal>
-                        <div class="news-image" style="background-image: url('img/author2.jpg')"></div>
-                        <div class="news-content">
-                            <time class="news-date" datetime="2024-11-20">20 ноября 2024</time>
-                            <h3>Новая книга: «Пистаельский рубеж»</h3>
-                            <p>Психологический триллер о писателе, барах Вашингтона и встрече, меняющей всё. Форматы fb2 и docx доступны для скачивания прямо на сайте.</p>
-                            <a href="#book-pis" class="news-link">Подробнее <span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
-
-                    <article class="news-card" data-reveal>
-                        <div class="news-image" style="background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)"></div>
-                        <div class="news-content">
-                            <time class="news-date" datetime="2024-11-01">1 ноября 2024</time>
-                            <h3>Аудиокнига «НИКО»: голос Нико</h3>
-                            <p>Запись аудиоверсии завершена. В главной роли — профессиональный актёр, пройдящий кастинг по личное одобрению автора. Премьера на платформах через две недели.</p>
-                            <a href="#" class="news-link">Узнать платформы <span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
-
-                    <article class="news-card" data-reveal>
-                        <div class="news-image" style="background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%)"></div>
-                        <div class="news-content">
-                            <time class="news-date" datetime="2024-10-20">20 октября 2024</time>
-                            <h3>Сборник концепт-артов «Визуальный код НИКО»</h3>
-                            <p>Иллюстрации к ключевым сценам, дизайн персонажей, схемы нейроинтерфейсов и арт Броуксвилля. 120 страниц, твёрдая обложка, ограниченный тираж.</p>
-                            <a href="#" class="news-link">Заказать <span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
-                </div>
+                <!-- Single A5 formatting work article -->
+                <article class="news-card featured" data-reveal>
+                    <div class="news-image" style="background-image: url('img/author.jpg')"></div>
+                    <div class="news-content">
+                        <time class="news-date" datetime="2026-05-01">1 мая 2026</time>
+                        <h3>Начата работа над конечным видом книги, вёрстка под формат A5</h3>
+                        <p>Работа началась над финальной версией книги с новой вёрсткой под формат A5. Планируется оформление страниц в соответствии с требованиями publishing industry, включая отступы, поля, типографику и структуру главы. Будет доступно формат fb2 и docx.</p>
+                        <a href="#book-niko" class="news-link">Подробнее <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
 
                 <div class="newsletter" data-reveal>
                     <h3>Подписка на рассылку</h3>
@@ -470,21 +418,7 @@
                         <div class="author-portrait" style="background-image: url('img/author.jpg')">
                             <div class="portrait-ring"></div>
                         </div>
-                        <div class="about-stats">
-                            <div class="stat">
-                                <span class="stat-value" data-count="2">2</span>
-                                <span class="stat-label">Книги</span>
-                            </div>
-                            <div class="stat">
-                                <span class="stat-value" data-count="24">24+</span>
-                                <span class="stat-label">Глав всего</span>
-                            </div>
-                            <div class="stat">
-                                <span class="stat-value" data-count="2">2</span>
-                                <span class="stat-label">Жанра</span>
-                            </div>
                         </div>
-                    </div>
                     <div class="about-content">
                         <header class="section-header section-header--left" data-reveal>
                             <span class="section-tag">ОБ АВТОРЕ</span>
@@ -539,11 +473,6 @@
                         <span class="logo-text">ЮМСБЕРГ</span>
                     </a>
                     <p>Официальный сайт автора Александра Люмсберга. Все права защищены.</p>
-                    <div class="footer-tags">
-                        <span class="tag">#Люмсберг</span>
-                        <span class="tag">#НИКО</span>
-                        <span class="tag">#Пистаельский_рубеж</span>
-                    </div>
                 </div>
                 <nav class="footer-nav" aria-label="Навигация по сайту">
                     <h4>Разделы</h4>
@@ -565,14 +494,14 @@
                 <div class="footer-legal">
                     <h4>Правовое</h4>
                     <ul role="list">
-                        <li><a href="#">Политика конфиденциальности</a></li>
-                        <li><a href="#">Условия использования</a></li>
-                        <li><a href="#">Cookie</a></li>
+                        <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                        <li><a href="terms.html">Условия использования</a></li>
+                        <li><a href="cookies.html">Cookie</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 Люмсберг. Сделано с <span class="heart" aria-label="любовью">♥</span> для читателей.</p>
+                <p>&copy; 2026 Люмсберг. Сделано с <span class="heart" aria-label="любовью">♥</span> для читателей.</p>
                 <p class="deploy-note">Развёрнуто на Cloudflare Pages · GitHub</p>
             </div>
         </div>
