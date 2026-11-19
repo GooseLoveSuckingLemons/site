@@ -125,15 +125,21 @@
   opacity: 1;
 }
 
-/* --- Books List (Vertical) --- */
+/* --- Books List (Horizontal) --- */
 .books-list {
   display: grid;
   gap: var(--space-6);
   margin-top: var(--space-8);
-  grid-template-columns: 1fr;
-  max-width: 720px;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 1000px;
   margin-left: auto;
   margin-right: auto;
+}
+@media (max-width: 768px) {
+  .books-list {
+    grid-template-columns: 1fr;
+    max-width: 720px;
+  }
 }
 .book-card {
   background: var(--bg-card);
