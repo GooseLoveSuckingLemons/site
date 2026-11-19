@@ -14,7 +14,7 @@
   /* ---- Intersection Observer for scroll reveals ---- */
   function initReveals() {
     if (!('IntersectionObserver' in window)) {
-      $$('.reveal').forEach((el) => el.classList.add('is-visible'));
+      $$('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
       return;
     }
 
@@ -30,7 +30,7 @@
       { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
     );
 
-    $$('.reveal').forEach((el) => observer.observe(el));
+    $$('[data-reveal]').forEach((el) => observer.observe(el));
   }
 
   /* ---- Header scroll state ---- */
