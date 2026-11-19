@@ -1,0 +1,360 @@
+/* ==========================================================================
+   НИКО — Interactive functionality
+   Scroll animations, navigation, modals, forms
+   ========================================================================== */
+
+'use strict';
+
+(function () {
+  /* ---- Utility ---- */
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+  const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
+
+  /* ---- Intersection Observer for scroll reveals ---- */
+  function initReveals() {
+    if (!('IntersectionObserver' in window)) {
+      $$('.reveal').forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ isIntersecting, target }) => {
+          if (isIntersecting) {
+            target.classList.add('is-visible');
+            observer.unobserve(target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    $$('.reveal').forEach((el) => observer.observe(el));
+  }
+
+  /* ---- Header scroll state ---- */
+  function initHeader() {
+    const header = $('.header');
+    let lastScroll = 0;
+
+    const onScroll = () => {
+      const current = window.scrollY;
+      header.classList.toggle('scrolled', current > 50);
+      lastScroll = current;
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---- Mobile nav toggle ---- */
+  function initNav() {
+    const toggle = $('#nav-toggle');
+    const menu = $('#nav-menu');
+    const links = $$('.nav-link', menu);
+
+    if (!toggle || !menu) return;
+
+    const openMenu = () => {
+      menu.classList.add('is-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeMenu = () => {
+      menu.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.contains('is-open');
+      isOpen ? closeMenu() : openMenu();
+    });
+
+    links.forEach((link) => link.addEventListener('click', closeMenu));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (menu.classList.contains('is-open') &&
+          !menu.contains(e.target) &&
+          !toggle.contains(e.target)) {
+        closeMenu();
+      }
+    });
+  }
+
+  /* ---- Smooth scroll for anchor links ---- */
+  function initSmoothScroll() {
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+
+      const id = link.getAttribute('href');
+      if (id === '#') return;
+
+      const target = $(id);
+      if (!target) return;
+
+      e.preventDefault();
+      const offsetTop = target.getBoundingClientRect().top + window.scrollY - 88;
+      window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+      history.pushState(null, '', id);
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    });
+  }
+
+  /* ---- Excerpt collapse/expand ---- */
+  function initExcerpt() {
+    const button = $('#read-more');
+    const body = $('#excerpt-body');
+    if (!button || !body) return;
+
+    button.addEventListener('click', () => {
+      const isExpanded = button.textContent.trim() === 'Свернуть';
+      button.textContent = isExpanded ? 'Читать далее →' : 'Свернуть ↑';
+      body.classList.toggle('expanded');
+    });
+  }
+
+  /* ---- Modal logic ---- */
+  function initModal() {
+    const modal = $('#modal');
+    const closeBtn = modal?.querySelector('.modal-close');
+    const overlay = modal?.querySelector('.modal-overlay');
+    const form = modal?.querySelector('form');
+
+    if (!modal) return;
+
+    const closeModal = () => modal.setAttribute('hidden', '');
+    const openModal = () => {
+      modal.removeAttribute('hidden');
+      const firstFocusable = modal.querySelector('input, button');
+      setTimeout(() => firstFocusable?.focus(), 100);
+    };
+
+    closeBtn?.addEventListener('click', closeModal);
+    overlay?.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hasAttribute('hidden')) closeModal();
+    });
+
+    $$('[data-open-modal]').forEach((trigger) => {
+      trigger.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
+    });
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const emailInput = form.querySelector('input[type="email"]');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (!emailInput || !submitBtn) return;
+
+      const email = emailInput.value.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailInput.setAttribute('aria-invalid', 'true');
+        emailInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправка...';
+
+      try {
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        closeBtn?.click();
+        emailInput.value = '';
+      } catch {
+        alert('Произошла ошибка. Попробуйте позже.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Подписаться';
+      }
+    });
+  }
+
+  /* ---- Newsletter inline form ---- */
+  function initNewsletterForm() {
+    const form = $('#newsletter-form');
+    if (!form) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = form.querySelector('input[type="email"]');
+      const btn = form.querySelector('button');
+      if (!input || !btn) return;
+
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Отправка...';
+      input.disabled = true;
+
+      try {
+        await new Promise((r) => setTimeout(r, 1200));
+        input.value = '';
+        input.placeholder = 'Спасибо! Вы подписаны.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Подписаться';
+        input.disabled = false;
+        setTimeout(() => { input.placeholder = 'Ваш email'; }, 3000);
+      }
+    });
+  }
+
+  /* ---- Contact form ---- */
+  function initContactForm() {
+    const form = $('#cta-form');
+    if (!form) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields = ['name', 'email', 'subject', 'message'];
+      let valid = true;
+
+      fields.forEach((id) => {
+        const el = $(`#${id}`, form);
+        if (!el) return;
+        const value = el.value.trim();
+        const required = el.dataset.required !== undefined;
+
+        if (required && !value) {
+          el.classList.add('error');
+          valid = false;
+        } else if (id === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          el.classList.add('error');
+          valid = false;
+        } else {
+          el.classList.remove('error');
+        }
+      });
+
+      if (!valid) {
+        form.querySelector('.error')?.focus();
+        return;
+      }
+
+      const btn = form.querySelector('button[type="submit"]');
+      if (!btn) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Отправка...';
+
+      try {
+        await new Promise((r) => setTimeout(r, 1200));
+        const success = $('#form-success');
+        const error = $('#form-error');
+        success?.removeAttribute('hidden');
+        error?.setAttribute('hidden', '');
+        form.reset();
+      } catch {
+        const error = $('#form-error');
+        error?.removeAttribute('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Отправить сообщение';
+      }
+    });
+  }
+
+  /* ---- Back to top button ---- */
+  function initBackToTop() {
+    const btn = $('#back-to-top');
+    if (!btn) return;
+
+    const toggleVisibility = () => {
+      btn.classList.toggle('visible', window.scrollY > 600);
+    };
+
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
+    toggleVisibility();
+
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ---- Parallax on book cover (desktop only) ---- */
+  function initParallax() {
+    if (isMobile()) return;
+
+    const book = $('.book-3d');
+    if (!book) return;
+
+    const onMouseMove = (e) => {
+      const rect = book.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const rotateX = ((e.clientY - centerY) / rect.height) * 10;
+      const rotateY = ((e.clientX - centerX) / rect.width) * -10;
+      book.style.transform = `perspective(1000px) rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
+    };
+
+    const onMouseLeave = () => {
+      book.style.transform = 'perspective(1000px) rotateY(-15deg) rotateX(5deg)';
+    };
+
+    document.addEventListener('mousemove', onMouseMove);
+    book.addEventListener('mouseleave', onMouseLeave);
+  }
+
+  /* ---- Active nav link highlighting ---- */
+  function initActiveNav() {
+    const sections = $$('section[id]');
+    const navLinks = $$('.nav-link[data-section]');
+    if (!sections.length || !navLinks.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.dataset.section === id);
+            });
+          }
+        });
+      },
+      { threshold: 0.4, rootMargin: '-88px 0px -40% 0px' }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  /* ---- Initialize everything on DOM ready ---- */
+  function init() {
+    initReveals();
+    initHeader();
+    initNav();
+    initSmoothScroll();
+    initExcerpt();
+    initModal();
+    initNewsletterForm();
+    initContactForm();
+    initBackToTop();
+    initParallax();
+    initActiveNav();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

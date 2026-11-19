@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Люмсберг — официальный сайт автора Александра Люмсберга. Книги: НИКО, Пистаельский рубеж. Новости, биография, эксклюзивные материалы.">
+    <meta name="theme-color" content="#0a0a0f">
+    <title>Люмсберг — Александр Люмсберг</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="logo" aria-label="Главная — Люмсберг">
+                <span class="logo-mark">Л</span>
+                <span class="logo-text">ЮМСБЕРГ</span>
+            </a>
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Открыть меню">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu" role="list">
+                <li><a href="#books" class="nav-link">Книги</a></li>
+                <li><a href="#news" class="nav-link">Новости</a></li>
+                <li><a href="#about" class="nav-link">Об авторе</a></li>
+                <li><a href="#contact" class="nav-link btn btn--ghost">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="hero" aria-labelledby="hero-title">
+            <div class="hero-bg" aria-hidden="true">
+                <div class="gradient-orb orb-1"></div>
+                <div class="gradient-orb orb-2"></div>
+                <div class="grid-pattern"></div>
+            </div>
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <p class="hero-tag" data-reveal>ОФИЦИАЛЬНЫЙ САЙТ АВТОРА</p>
+                    <h1 id="hero-title" class="hero-title" data-reveal>
+                        <span class="title-line">ЛЮМСБЕРГ</span>
+                    </h1>
+                    <p class="hero-subtitle" data-reveal>
+                        Александр Люмсберг — писатель, создающий миры на стыке реальности и вымысла.
+                        Киберпанк, психологические триллеры, истории о цене выбора.
+                    </p>
+                    <div class="hero-actions" data-reveal>
+                        <a href="#books" class="btn btn--primary">Мои книги</a>
+                        <a href="#news" class="btn btn--outline">Новости</a>
+                    </div>
+                    <div class="hero-meta" data-reveal>
+                        <div class="meta-item">
+                            <span class="meta-value">2</span>
+                            <span class="meta-label">книги</span>
+                        </div>
+                        <div class="meta-divider" aria-hidden="true"></div>
+                        <div class="meta-item">
+                            <span class="meta-value">24+</span>
+                            <span class="meta-label">глав всего</span>
+                        </div>
+                        <div class="meta-divider" aria-hidden="true"></div>
+                        <div class="meta-item">
+                            <span class="meta-value">2024</span>
+                            <span class="meta-label">дебют</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual" data-reveal>
+                    <div class="books-showcase" id="books-showcase">
+                        <div class="showcase-book showcase-book--front" style="background-image: url('img/niko-cover.jpg')" data-book="niko">
+                            <div class="book-overlay">
+                                <span class="book-label">НИКО</span>
+                                <span class="book-genre">Киберпанк</span>
+                            </div>
+                        </div>
+                        <div class="showcase-book showcase-book--back" style="background-image: url('img/pis-cover.png')" data-book="pis">
+                            <div class="book-overlay">
+                                <span class="book-label">Пистаельский рубеж</span>
+                                <span class="book-genre">Психологический триллер</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-elements" aria-hidden="true">
+                        <div class="float-item float-1" data-text="НИКО"></div>
+                        <div class="float-item float-2" data-text="РУБЕЖ"></div>
+                        <div class="float-item float-3" data-text="ЛЮМСБЕРГ"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+            </div>
+        </section>
+
+        <section class="books" id="books" aria-labelledby="books-title">
+            <div class="container">
+                <header class="section-header" data-reveal>
+                    <span class="section-tag">БИБЛИОТЕКА</span>
+                    <h2 id="books-title" class="section-title">Мои книги</h2>
+                    <p class="section-desc">Два мира, две истории. Выбирай, в какой погрузиться сегодня.</p>
+                </header>
+
+                <div class="books-grid">
+                    <!-- Book 1: NIKO -->
+                    <article class="book-card featured" data-book="niko" data-reveal>
+                        <div class="book-card-cover" style="background-image: url('img/niko-cover.jpg')">
+                            <div class="book-card-badge">БЕСТСЕЛЛЕР 2024</div>
+                            <div class="book-card-overlay">
+                                <a href="#book-niko" class="btn btn--primary btn--card">Читать отрывок</a>
+                            </div>
+                        </div>
+                        <div class="book-card-content">
+                            <h3 class="book-card-title">НИКО</h3>
+                            <p class="book-card-genre">Киберпанк / Психологический триллер</p>
+                            <div class="book-card-meta">
+                                <span class="meta-tag">24 главы</span>
+                                <span class="meta-tag">Броуксвил</span>
+                                <span class="meta-tag">~10 ч чтения</span>
+                            </div>
+                            <p class="book-card-desc">Николос — музыкант на пике славы, чей мир рушится за один понедельник. Договор с лейблом разорван, а в баре он узнаёт: его успехи — не его заслуга. Ночь заканчивается аварией, где Николос видит своё тело на асфальте. Затем — бетонная лестница в небо, пентхаус с постерами НИКО и белые ангельские крылья.</p>
+                            <div class="book-card-tags">
+                                <span class="tag">#киберпанк</span>
+                                <span class="tag">#дуальность</span>
+                                <span class="tag">#Броуксвил</span>
+                                <span class="tag">#Вознесение</span>
+                            </div>
+                            <a href="#book-niko" class="book-card-link">Подробнее <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- Book 2: PISTAELSKIY RUBEZH -->
+                    <article class="book-card" data-book="pis" data-reveal>
+                        <div class="book-card-cover" style="background-image: url('img/pis-cover.png')">
+                            <div class="book-card-badge">НОВИНКА</div>
+                            <div class="book-card-overlay">
+                                <a href="#book-pis" class="btn btn--primary btn--card">Читать отрывок</a>
+                            </div>
+                        </div>
+                        <div class="book-card-content">
+                            <h3 class="book-card-title">Пистаельский рубеж</h3>
+                            <p class="book-card-genre">Психологический триллер / Современная проза</p>
+                            <div class="book-card-meta">
+                                <span class="meta-tag">Вашингтон</span>
+                                <span class="meta-tag">Бары и бары</span>
+                                <span class="meta-tag">fb2 доступен</span>
+                            </div>
+                            <p class="book-card-desc">Итан — писатель, которого издательства не принимают. В баре он встречает загадочного немца Касторпа, который меняет его восприятие литературы и самой жизни. Ночь в Вашингтоне, «Кровавая Мэри», разговоры о Диккенсе и Твене, и внезапная встреча с фурой на пешеходном переходе. История о том, что происходит, когда система решает проверить тебя на прочность.</p>
+                            <div class="book-card-tags">
+                                <span class="tag">#психологический_триллер</span>
+                                <span class="tag">#Вашингтон</span>
+                                <span class="tag">#писательство</span>
+                                <span class="tag">#fb2</span>
+                            </div>
+                            <a href="#book-pis" class="book-card-link">Подробнее <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed book sections (expandable) -->
+        <section class="book-detail" id="book-niko" aria-labelledby="book-niko-title" hidden>
+            <div class="container">
+                <header class="section-header" data-reveal>
+                    <span class="section-tag">НИКО</span>
+                    <h2 id="book-niko-title" class="section-title">Подробнее о книге</h2>
+                    <p class="section-desc">Полная информация, отрывок и персонажи.</p>
+                </header>
+
+                <div class="book-grid" data-reveal>
+                    <article class="book-main">
+                        <div class="book-cover-large" style="background-image: url('img/niko-cover.jpg')">
+                            <div class="cover-badge">БЕСТСЕЛЛЕР</div>
+                        </div>
+                        <div class="book-info">
+                            <dl class="book-details">
+                                <div class="detail-row">
+                                    <dt>Жанр</dt>
+                                    <dd>Киберпанк / Психологический триллер</dd>
+                                </div>
+                                <div class="detail-row">
+                                    <dt>Главный герой</dt>
+                                    <dd>Николос / Нико</dd>
+                                </div>
+                                <div class="detail-row">
+                                    <dt>Локация</dt>
+                                    <dd>Броуксвил</dd>
+                                </div>
+                                <div class="detail-row">
+                                    <dt>Темы</dt>
+                                    <dd>Идентичность, память, корпорации, искупление</dd>
+                                </div>
+                                <div class="detail-row">
+                                    <dt>Объём</dt>
+                                    <dd>24 главы + эпилог</dd>
+                                </div>
+                                <div class="detail-row">
+                                    <dt>Форматы</dt>
+                                    <dd>docx, fb2 (на запросе)</dd>
+                                </div>
+                            </dl>
+                            <div class="book-tags">
+                                <span class="tag">#киберпанк</span>
+                                <span class="tag">#дуальность</span>
+                                <span class="tag">#Броуксвил</span>
+                                <span class="tag">#Вознесение</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <aside class="book-synopsis">
+                        <h3>Аннотация</h3>
+                        <div class="synopsis-text">
+                            <p>Николос — музыкант на пике славы, чей мир рушится за один понедельник. Договор с лейблом разорван, студия пуста, а в баре он узнаёт правду: его успехи — не его заслуга, а чужой расчёт. Ночь заканчивается аварией, где Николос видит собственное тело на асфальте.</p>
+                            <p>Затем — бетонная лестница в небо, пентхаус с постерами НИКО и белые ангельские крылья. В мире снов он — звезда, кумир миллионов. В реальности — никто. Две версии одного человека, и граница между сном и явью стирается с каждым пробуждением.</p>
+                            <p>История о цене славы, потере себя и том, что происходит, когда система решает перезагрузить твою судьбу. Где заканчивается Николос и начинается НИКО?</p>
+                        </div>
+                        <blockquote class="quote">
+                            <p>«Слава — это вирус. А я — его носитель нулевой стадии.»</p>
+                            <cite>— Нико, Глава 12</cite>
+                        </blockquote>
+                    </aside>
+                </div>
+
+                <div class="excerpt" data-reveal>
+                    <h3>Эксклюзивный отрывок — Глава 1. НИМБ</h3>
+                    <div class="excerpt-content">
+                        <p class="drop-cap">С<eon>а</eon>мое обычное утро самого обычного понедельника. Николос даже не заметил, как оказался на улице. Экран нового самсунга мелькал перед глазами серой, мутной лентой: очередной скандал, очередной замес на дороге, очередная накрашенная морда, получившая пару миллионов за рекламу чипсов. Николос не вчитывался. Он просто гнал страницы большим пальцем, тупо пытаясь отвлечь мозг от того липкого кома, который с самого утра давил под ложечкой.</p>
+                        <p>Дорогу до студии он знал спинным мозгом. Ему не нужно было смотреть под ноги. Он наизумя помнил, когда на перекрёстках загорался зелёный, когда перекрывали мост через реку и когда со скрипом опускались шлагбаумы подземки, резащей город Броуксвил пополам.</p>
+                        <p>Всё вокруг казалось до тошноты зацикленным. Переходя тот самый проклятый перекрёсток, где аварии происходили чуть ли не каждый день, он продолжал пялиться в телефон. Когда-то давно, в самый разгар первых успехов, он точно так же листал ленту и наткнулся на новость об аварии прямо на этом месте. Тогда он поднял голову, увидел живую картинку один в один как на экране, брезгливо сделал пару кадров и тут же пульнул их в соцсети. Пост взлетел за полчаса, собрав урожай лайков от таких же сонных интернет-паразитов.</p>
+                        <p>На студии он часами перебирал вокальные дорожки в секвенсоре, собирая свои треки из кусков, мата и дублей. За спиной у него уже висели пара альбомов на стримингах, прослушивания исчислялись миллионами, а в соцсетях бурлила толпа фанатов, готовых сожрать любого за косое слово в его адрес.</p>
+                        <p>Сегодняшний понедельник обещал быть «особенным». На вечер была назначена стрелка с лейблом: перетирать условия продления контракта, запуск рекламы под новый альбом и вообще решать, что делать с названием «Николос».</p>
+                    </div>
+                    <a href="#" class="btn btn--primary btn--full" id="read-more-niko" data-open-modal>Читать полностью</a>
+                </div>
+
+                <div class="characters" data-reveal>
+                    <h3>Ключевые персонажи</h3>
+                    <div class="characters-grid">
+                        <article class="character-card">
+                            <div class="char-avatar" style="background: linear-gradient(135deg, #00d4aa 0%, #0066ff 100%)"></div>
+                            <h4>Николос / Нико</h4>
+                            <p class="char-role">Протагонист. Музыкант, ставший легендой.</p>
+                            <div class="char-traits">
+                                <span class="trait">Двойная личность</span>
+                                <span class="trait">Крылья в снах</span>
+                                <span class="trait">Падение со сцены</span>
+                            </div>
+                        </article>
+                        <article class="character-card">
+                            <div class="char-avatar" style="background: linear-gradient(135deg, #ff6b35 0%, #ff0066 100%)"></div>
+                            <h4>Михаил Редиский</h4>
+                            <p class="char-role">Бывший продюсер. Человек, решивший всё.</p>
+                            <div class="char-traits">
+                                <span class="trait">Холодный расчёт</span>
+                                <span class="trait">Связи во власти</span>
+                                <span class="trait">Цена за свободу</span>
+                            </div>
+                        </article>
+                        <article class="character-card">
+                            <div class="char-avatar" style="background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)"></div>
+                            <h4>Костя</h4>
+                            <p class="char-role">Писатель. Тот, кто видит правду.</p>
+                            <div class="char-traits">
+                                <span class="trait">Наблюдатель</span>
+                                <span class="trait">Хранитель историй</span>
+                                <span class="trait">Единственный друг</span>
+                            </div>
+                        </article>
+                        <article class="character-card">
+                            <div class="char-avatar" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)"></div>
+                            <h4>Лена</h4>
+                            <p class="char-role">Тот, за кого стоит вернуться.</p>
+                            <div class="char-traits">
+                                <span class="trait">Свет в темноте</span>
+                                <span class="trait">Причина бороться</span>
+                                <span class="trait">Якорь в реальности</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="book-back-link" data-reveal>
+                    <a href="#books" class="btn btn--outline">← Назад к библиотеке</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="book-detail" id="book-pis" aria-labelledby="book-pis-title" hidden>
+            <div class="container">
+                <header class="section-header" data-reveal>
+                    <span class="section-tag">ПИСТАЕЛЬСКИЙ РУБЕЖ</span>
+                    <h2 id="book-pis-title" class="section-title">Подробнее о книге</h2>
+                    <p class="section-desc">Психологический триллер о писателе, барах и границах реальности.</p>
+                </header>
+
+                <div class="book-grid" data-reveal>
+                    <article class="book-main">
+                        <div class="book-cover-large" style="background-image: url('img/pis-cover.png')">
+                            <div class="cover-badge">НОВИНКА</div>
+                        </div>
+                        <div class="book-info">
+                            <dl class="book-details">
+                                <div class="detail-row">
+                                    <dt>Жанр</dt>
+                                    <dd>Психологический триллер / Современная проза</dd>
+                                </div>
+                                <div class="detail-row">
+                                    <dt>Главный герой</dt>
+                                    <dd>Итан (писатель)</dd>
+                                </div>
+                                <div class="detail-row">
+                                    <dt>Локация</dt>
+                                    <dd>Вашингтон, бары, парки</dd>
+                                </div>
+                                <div class="detail-row">
+                                    <dt>Ключевые фигуры</dt>
+                                    <dd>Касторп (немец), Итан, бармены, случайные встречи</dd>
+                                </div>
+                                <div class="detail-row">
+                                    <dt>Темы</dt>
+                                    <dd>Писательство, издательства, выбор, случайность, судьба</dd>
+                                </div>
+                                <div class="detail-row">
+                                    <dt>Форматы</dt>
+                                    <dd>docx, fb2 (доступен для скачивания)</dd>
+                                </div>
+                            </dl>
+                            <div class="book-tags">
+                                <span class="tag">#психологический_триллер</span>
+                                <span class="tag">#Вашингтон</span>
+                                <span class="tag">#писательство</span>
+                                <span class="tag">#fb2</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <aside class="book-synopsis">
+                        <h3>Аннотация</h3>
+                        <div class="synopsis-text">
+                            <p>В конце рабочего дня Итан решил зайти в один из 수많은 баров Вашингтона, рядом с Авеню. Бар оказался атмосферным и пустым — предсказуемо для зимнего вечера. Заказал «Голубую лагуну», закурил сигарету, прыгнувшую к нему в рот из портсигара, и начал писать свою книгу. Но дверь открылась, и вошёл мужчина лет 40 в бежевом плаще, черной шляпе и до блеска начищенных туфлях — Касторп.</p>
+                            <p>Разговор завязался легко: о писательстве, об издательствах, о том, что люди сейчас больше читают, и новичкам шансы выше, чем у Диккенса или Твена. Итан сомневался: «Меня можно сравнивать лишь с Никой». Касторп рассмеялся, упомянул Генри Форда и предложил: создай пару копий, не упускай шанс. Они говорили час — о литературе, о старых и новых авторах, пока за окном не наступил полудень.</p>
+                            <p>Расставшись, Итан пошёл к издательству. Но по пути — жажда, сомнительный ларёк «Пивной домик», немецкое пиво вместо ирландского эля. И внезапно — крик женщины, ослепляющий свет фар и гнусное лицо немца из бара. Где заканчивается реальность и начинается история?</p>
+                        </div>
+                        <blockquote class="quote">
+                            <p>«Если вы думаете, что на что-то способны, вы правы; если думаете, что у вас ничего не получится — вы тоже правы.»</p>
+                            <cite>— Генри Форд (цитируется Касторпом)</cite>
+                        </blockquote>
+                    </aside>
+                </div>
+
+                <div class="excerpt" data-reveal>
+                    <h3>Отрывок — Начало</h3>
+                    <div class="excerpt-content">
+                        <p class="drop-cap">В<eon> </eon>конце рабочего дня я решил зайти в один из многочисленных баров в Вашингтоне, находящийся вблизи Авеню. Бар, который был выбран совершенно случайно, оказался достаточно атмосферным и даже уютным, хоть и пустым. Но пустота заведений была предсказуема, ведь во всём городе царил зимний конец рабочего дня, и люди ещё не успели войти в бесчисленный поток рабочих, жаждущих лишь еды и выпивки.</p>
+                        <p>Я сел за барную стойку и заказал напиток под названием «голубая лагуна». Пока бармен смешивал разные алкогольные составляющие, из портсигара быстрым и резким движением прыгнула прям ко мне в рот ароматная сигарета и зажглась от тусклого тёплого света, который освещал стойку и несколько небольших столиков в зале. Немного отпив голубую лагуну и затянув в лёгкие горького, но такого необходимого для моей жизни дыма, я полностью расслабился и развалился на стуле.</p>
+                        <p>В мои планы на сегодняшний вечер входило писание одной своей когда-то давно начавшейся книги, но только я достал бумажник, как дверь в бар открылась и в него зашёл человек, с виду лет 40, в бежевом плаще, черной шляпе и до блеска начищенных черных туфлях. Он сел через стул от меня и заказал «Кровавую Мэри» — один из самых крепких шотов, который были в этом баре.</p>
+                        <p>— Вы, писатель? — обратился ко мне мужчина в плаще с немецким акцентом, потягивающий с удовлетворенным видом свой напиток.</p>
+                        <p>— Я? Вовсе нет. Это я так, для себя… Всё равно издательство не примет, они на моей памяти слишком уж придирчивы.</p>
+                    </div>
+                    <a href="#" class="btn btn--primary btn--full" id="read-more-pis" data-open-modal>Читать полностью</a>
+                </div>
+
+                <div class="book-formats" data-reveal>
+                    <h3>Доступные форматы</h3>
+                    <div class="formats-grid">
+                        <a href="files/Александр-Люмсберг.fb2" class="format-card" download>
+                            <div class="format-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+                            </div>
+                            <div class="format-info">
+                                <span class="format-name">FB2</span>
+                                <span class="format-desc">Для читалок (FBReader, Moon+ Reader, calibre)</span>
+                            </div>
+                        </a>
+                        <a href="files/Александр Люмсберг.docx" class="format-card" download>
+                            <div class="format-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+                            </div>
+                            <div class="format-info">
+                                <span class="format-name">DOCX</span>
+                                <span class="format-desc">Для Word, Google Docs, LibreOffice</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="book-back-link" data-reveal>
+                    <a href="#books" class="btn btn--outline">← Назад к библиотеке</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="news" id="news" aria-labelledby="news-title">
+            <div class="container">
+                <header class="section-header" data-reveal>
+                    <span class="section-tag">НОВОСТИ</span>
+                    <h2 id="news-title" class="section-title">Последние обновления</h2>
+                    <p class="section-desc">Будь в курсе: новые книги, анонсы, мероприятия и эксклюзивные материалы.</p>
+                </header>
+
+                <div class="news-grid" id="news-grid">
+                    <article class="news-card featured" data-reveal>
+                        <div class="news-badge">ГЛАВНОЕ</div>
+                        <div class="news-image" style="background-image: url('img/author.jpg')"></div>
+                        <div class="news-content">
+                            <time class="news-date" datetime="2024-11-15">15 ноября 2024</time>
+                            <h3>Релиз полной версии «НИКО»</h3>
+                            <p>После двух лет работы и бесчисленных переработок роман наконец увидел свет. Все 24 главы, эпилог и бонусные материалы доступны для чтения. История Николоса завершена — но закончилась ли она на самом деле?</p>
+                            <a href="#book-niko" class="news-link">Читать анонс <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="news-card" data-reveal>
+                        <div class="news-image" style="background-image: url('img/author2.jpg')"></div>
+                        <div class="news-content">
+                            <time class="news-date" datetime="2024-11-20">20 ноября 2024</time>
+                            <h3>Новая книга: «Пистаельский рубеж»</h3>
+                            <p>Психологический триллер о писателе, барах Вашингтона и встрече, меняющей всё. Форматы fb2 и docx доступны для скачивания прямо на сайте.</p>
+                            <a href="#book-pis" class="news-link">Подробнее <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="news-card" data-reveal>
+                        <div class="news-image" style="background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)"></div>
+                        <div class="news-content">
+                            <time class="news-date" datetime="2024-11-01">1 ноября 2024</time>
+                            <h3>Аудиокнига «НИКО»: голос Нико</h3>
+                            <p>Запись аудиоверсии завершена. В главной роли — профессиональный актёр, пройдящий кастинг по личное одобрению автора. Премьера на платформах через две недели.</p>
+                            <a href="#" class="news-link">Узнать платформы <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="news-card" data-reveal>
+                        <div class="news-image" style="background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%)"></div>
+                        <div class="news-content">
+                            <time class="news-date" datetime="2024-10-20">20 октября 2024</time>
+                            <h3>Сборник концепт-артов «Визуальный код НИКО»</h3>
+                            <p>Иллюстрации к ключевым сценам, дизайн персонажей, схемы нейроинтерфейсов и арт Броуксвилля. 120 страниц, твёрдая обложка, ограниченный тираж.</p>
+                            <a href="#" class="news-link">Заказать <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="newsletter" data-reveal>
+                    <h3>Подписка на рассылку</h3>
+                    <p>Никакого спама — только важные анонсы, эксклюзивные отрывки и личные заметки автора.</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Ваш email" required autocomplete="email">
+                            <button type="submit" class="btn btn--primary">Подписаться</button>
+                        </div>
+                        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="#">политикой конфиденциальности</a>.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="about" aria-labelledby="about-title">
+            <div class="container">
+                <div class="about-grid" data-reveal>
+                    <div class="about-visual">
+                        <div class="author-portrait" style="background-image: url('img/author.jpg')">
+                            <div class="portrait-ring"></div>
+                        </div>
+                        <div class="about-stats">
+                            <div class="stat">
+                                <span class="stat-value" data-count="2">2</span>
+                                <span class="stat-label">Книги</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" data-count="24">24+</span>
+                                <span class="stat-label">Глав всего</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" data-count="2">2</span>
+                                <span class="stat-label">Жанра</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-content">
+                        <header class="section-header section-header--left" data-reveal>
+                            <span class="section-tag">ОБ АВТОРЕ</span>
+                            <h2 id="about-title" class="section-title">Александр Люмсберг</h2>
+                            <p class="section-desc">Писатель, создающий миры на стыке технологий и человеческой натуры.</p>
+                        </header>
+                        <div class="bio-text" data-reveal>
+                            <p>Родился и вырос в мегаполисе, который стал прототипом Броуксвилля. С детства был одержим двумя вещами: музыкой и кодом. Первая давала свободу выражения, вторая — понимание того, как работают системы.</p>
+                            <p>После работы в корпорации, занимавшейся нейроинтерфейсами (да, прототип «Вознесения» существует), понял: самые страшные истории пишет не фантазия, а реальность. Ушёл в тень, чтобы писать правду под маской вымысла.</p>
+                            <p>«НИКО» — дебютный роман (киберпанк, 24 главы). За ним следует «Пистаельский рубеж» — психологический триллер о писателе, немецком в баре и фуре на пешеходном переходе. И другие проекты, о которых пока рано говорить.</p>
+                        </div>
+                        <div class="author-links" data-reveal>
+                            <a href="https://instagram.com/gooselovesuckinglemons" class="author-link" aria-label="Instagram" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="mailto:lnpscoop@gmail.com" class="author-link" aria-label="Email">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                <span>lnpscoop@gmail.com</span>
+                            </a>
+                            <a href="https://t.me/your_telegram" class="author-link" aria-label="Telegram" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 5.52 4.48 10 10 10s10-4.48 10-10c0-5.52-4.48-10-10-10zm5.5 7.5l-4 3.5-1.5-1.5-2.5 3V9l3.5 2.5L19 12l-4.5 3.5z"/></svg>
+                                <span>Telegram</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta" id="contact" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="cta-content" data-reveal>
+                    <h2 id="cta-title">Хочешь быть в курсе всего?</h2>
+                    <p>Новые книги, эксклюзивные отрывки, личные заметки и анонсы — только в рассылке.</p>
+                    <form class="cta-form" id="cta-form">
+                        <input type="email" placeholder="Email для подписки" required autocomplete="email">
+                        <button type="button" class="btn btn--primary" data-open-modal>Подписаться</button>
+                    </form>
+                    <p class="cta-note">Эксклюзивно для подписчиков. Рассылка раз в две недели. Отписка в один клик.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo" aria-label="Главная — Люмсберг">
+                        <span class="logo-mark">Л</span>
+                        <span class="logo-text">ЮМСБЕРГ</span>
+                    </a>
+                    <p>Официальный сайт автора Александра Люмсберга. Все права защищены.</p>
+                    <div class="footer-tags">
+                        <span class="tag">#Люмсберг</span>
+                        <span class="tag">#НИКО</span>
+                        <span class="tag">#Пистаельский_рубеж</span>
+                    </div>
+                </div>
+                <nav class="footer-nav" aria-label="Навигация по сайту">
+                    <h4>Разделы</h4>
+                    <ul role="list">
+                        <li><a href="#books">Книги</a></li>
+                        <li><a href="#news">Новости</a></li>
+                        <li><a href="#about">Об авторе</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </nav>
+                <nav class="footer-nav" aria-label="Социальные сети">
+                    <h4>Связь</h4>
+                    <ul role="list">
+                        <li><a href="https://instagram.com/gooselovesuckinglemons" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><a href="mailto:lnpscoop@gmail.com">Email: lnpscoop@gmail.com</a></li>
+                        <li><a href="https://t.me/your_telegram" target="_blank" rel="noopener">Telegram</a></li>
+                    </ul>
+                </nav>
+                <div class="footer-legal">
+                    <h4>Правовое</h4>
+                    <ul role="list">
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                        <li><a href="#">Условия использования</a></li>
+                        <li><a href="#">Cookie</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Люмсберг. Сделано с <span class="heart" aria-label="любовью">♥</span> для читателей.</p>
+                <p class="deploy-note">Развёрнуто на Cloudflare Pages · GitHub</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-overlay" tabindex="-1"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Закрыть">&times;</button>
+            <div class="modal-body">
+                <h3 id="modal-title">Спасибо за подписку!</h3>
+                <p>Проверьте почту — доступ к эксклюзивным материалам уже летит к вам.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
