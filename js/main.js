@@ -103,6 +103,11 @@
       const target = $(id);
       if (!target) return;
 
+      // If target is a book-detail section, remove hidden attribute
+      if (target.classList.contains('book-detail')) {
+        target.removeAttribute('hidden');
+      }
+
       e.preventDefault();
       const offsetTop = target.getBoundingClientRect().top + window.scrollY - 88;
       window.scrollTo({ top: offsetTop, behavior: 'smooth' });
@@ -314,6 +319,28 @@
     book.addEventListener('mouseleave', onMouseLeave);
   }
 
+  /* ---- Force download for FB2 files ---- */
+  function initFb2Download() {
+    const fb2Links = $$('a.format-download[href$=".fb2"]');
+    const isLocal = window.location.protocol === 'file:';
+
+    fb2Links.forEach((link) => {
+      link.addEventListener('click', async (e) => {
+        // For production (HTTP/HTTPS), let the download attribute work natively
+        // Only intercept for local file:// protocol where download attr is blocked
+        if (!isLocal) return;
+
+        e.preventDefault();
+        const href = link.getAttribute('href');
+        const filename = href.split('/').pop();
+
+        // For file:// protocol, fetch doesn't work. Use direct navigation
+        // which will prompt the user to save (browser-dependent)
+        window.location.href = href;
+      });
+    });
+  }
+
   /* ---- Active nav link highlighting ---- */
   function initActiveNav() {
     const sections = $$('section[id]');
@@ -349,6 +376,7 @@
     initContactForm();
     initBackToTop();
     initParallax();
+    initFb2Download();
     initActiveNav();
   }
 
@@ -358,3 +386,211 @@
     init();
   }
 })();
+
+document.addEventListener('DOMContentLoaded', () => {
+    const bookDetailSections = document.querySelectorAll('.book-detail');
+    const bookCards = document.querySelectorAll('.book-card');
+    const openBookTriggers = document.querySelectorAll('[data-open-book]');
+    const closeBookTriggers = document.querySelectorAll('[data-close-books]');
+
+    // Открытие выбранной книги и закрытие остальных
+    function openBook(targetId, shouldScroll = true) {
+        const targetSection = document.getElementById(targetId);
+        if (!targetSection) return;
+
+        bookDetailSections.forEach((section) => {
+            section.hidden = true;
+        });
+
+        bookCards.forEach((card) => {
+            card.classList.remove('is-active');
+        });
+
+        targetSection.hidden = false;
+
+        const shortKey = targetId.replace('book-', '');
+        const activeCard = document.querySelector(`.book-card[data-book="${shortKey}"]`);
+        if (activeCard) {
+            activeCard.classList.add('is-active');
+        }
+
+        history.replaceState(null, '', `#${targetId}`);
+
+        if (shouldScroll) {
+            const headerOffset = 84;
+            const elementPosition = targetSection.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+    }
+
+    // Закрытие всех детальных секций книг
+    function closeAllBooks(scrollToLibrary = true) {
+        bookDetailSections.forEach((section) => {
+            section.hidden = true;
+        });
+
+        bookCards.forEach((card) => {
+            card.classList.remove('is-active');
+        });
+
+        history.replaceState(null, '', '#books');
+
+        if (scrollToLibrary) {
+            const booksSection = document.getElementById('books');
+            if (booksSection) {
+                booksSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    }
+
+    openBookTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = trigger.getAttribute('data-open-book');
+            openBook(targetId, true);
+        });
+    });
+
+    closeBookTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeAllBooks(true);
+        });
+    });
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (initialHash === 'book-niko' || initialHash === 'book-pis') {
+        openBook(initialHash, true);
+    }
+
+    // Мобильное меню
+    const navToggle = document.querySelector('.nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    if (navToggle && navMenu) {
+        navToggle.addEventListener('click', () => {
+            const isOpen = navMenu.classList.toggle('is-open');
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navMenu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('is-open');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+
+    // Модальное окно подписки
+    const ctaForm = document.getElementById('cta-form');
+    const modal = document.getElementById('modal');
+    if (ctaForm && modal) {
+        ctaForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            modal.hidden = false;
+            ctaForm.reset();
+        });
+
+        modal.querySelectorAll('.modal-close, .modal-overlay').forEach((el) => {
+            el.addEventListener('click', () => {
+                modal.hidden = true;
+            });
+        });
+    }
+
+    // Лайтбокс: увеличение любой картинки в блоке книг при клике
+    let lightbox = document.getElementById('lightbox');
+    if (!lightbox) {
+        lightbox = document.createElement('div');
+        lightbox.className = 'lightbox';
+        lightbox.id = 'lightbox';
+        lightbox.setAttribute('role', 'dialog');
+        lightbox.setAttribute('aria-modal', 'true');
+        lightbox.hidden = true;
+        lightbox.innerHTML = `
+            <div class="lightbox-overlay"></div>
+            <button type="button" class="lightbox-close" aria-label="Закрыть фото">&times;</button>
+            <figure class="lightbox-figure">
+                <img src="" alt="" id="lightbox-img">
+                <figcaption id="lightbox-caption"></figcaption>
+            </figure>
+        `;
+        document.body.appendChild(lightbox);
+    }
+
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(src, altText, captionText) {
+        if (!src || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = altText || '';
+        if (lightboxCaption) {
+            lightboxCaption.textContent = captionText || '';
+            lightboxCaption.hidden = !captionText;
+        }
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.hidden = true;
+        document.body.style.overflow = '';
+        if (lightboxImg) lightboxImg.src = '';
+    }
+
+    // Вешаем клик на все изображения в блоке книг (.books и .book-detail)
+    document.querySelectorAll('.books img, .book-detail img').forEach((img) => {
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const figure = img.closest('figure');
+            const figcaption = figure ? figure.querySelector('figcaption') : null;
+            const titleEl = !figure
+                ? (img.closest('.book-card')?.querySelector('.book-card-title') ||
+                   img.closest('.book-detail')?.querySelector('.section-title'))
+                : null;
+
+            const captionText = figcaption
+                ? figcaption.textContent.trim()
+                : (titleEl ? titleEl.textContent.trim() : (img.alt || '').trim());
+
+            openLightbox(img.currentSrc || img.src, img.alt, captionText);
+        });
+    });
+
+    lightbox.querySelectorAll('.lightbox-close, .lightbox-overlay').forEach((el) => {
+        el.addEventListener('click', closeLightbox);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (modal && !modal.hidden) modal.hidden = true;
+            if (lightbox && !lightbox.hidden) closeLightbox();
+        }
+    });
+
+    // Плавное появление элементов при прокрутке
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+
+        revealEls.forEach((el) => observer.observe(el));
+    } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+});
