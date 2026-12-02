@@ -3,178 +3,214 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Александр Люмсберг — официальный сайт автора. Книги: НИКО, Писательский рубеж.">
-    <meta name="theme-color" content="#0a0a0f">
-    <title>Люмсберг — Александр Люмсберг</title>
+    <meta name="description" content="Александр Люмсберг — автор киберпанка и мистики. Книги НИКО, Писательский рубеж.">
+    <meta name="theme-color" content="#0a0c14">
+    <title>Александр Люмсберг — автор</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="css/styles.css?v=8">
+    <link rel="stylesheet" href="css/styles.css?v=9">
 </head>
 <body>
-    <header class="header" id="header">
-        <nav class="nav container">
-            <a href="#" class="logo" aria-label="Главная">
-                <span class="logo-mark">Л</span>
-                <span class="logo-text">ЮМСБЕРГ</span>
+    <a href="#main" class="skip-link">Перейти к содержимому</a>
+
+    <header class="site-header" id="header">
+        <div class="container header-inner">
+            <a href="#" class="brand" aria-label="На главную">
+                <span class="brand-mark">Л.</span>
+                <span class="brand-name">Люмсберг</span>
             </a>
-            <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Меню">
-                <span class="hamburger"></span>
-            </button>
-            <ul class="nav-menu" id="nav-menu" role="list">
-                <li><a href="#books" class="nav-link" data-section="books">Книги</a></li>
-                <li><a href="#news" class="nav-link" data-section="news">Новости</a></li>
-                <li><a href="#about" class="nav-link" data-section="about">Об авторе</a></li>
-                <li><a href="#contact" class="nav-link" data-section="contact">Контакты</a></li>
-            </ul>
-        </nav>
+            <nav aria-label="Основная навигация">
+                <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Открыть меню">
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu" role="list">
+                    <li><a href="#books" class="nav-link">Книги</a></li>
+                    <li><a href="#news" class="nav-link">Новости</a></li>
+                    <li><a href="#about" class="nav-link">Об авторе</a></li>
+                    <li><a href="#contact" class="nav-link btn btn--ghost">Подписаться</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
+    <main id="main">
+        <!-- HERO -->
         <section class="hero" id="hero" aria-labelledby="hero-title">
             <div class="hero-bg" aria-hidden="true"></div>
-            <div class="container hero-content">
-                <div class="hero-text">
-                    <h1 id="hero-title" class="hero-title" data-reveal>А. Люмсберг</h1>
-                    <p class="hero-subtitle" data-reveal>Нуар и мистика в современной русской прозе.</p>
-                    <div class="hero-actions" data-reveal>
-                        <a href="#books" class="btn btn--primary">Мои книги</a>
+            <div class="hero-accent" aria-hidden="true"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <p class="hero-eyebrow">Александр Люмсберг</p>
+                    <h1 id="hero-title" class="hero-title">Киберпанк<br>без компромиссов</h1>
+                    <p class="hero-desc">Нуарные миры, в которых технологии встречают человеческую тьму. Триллеры, от которых не уснёшь.</p>
+                    <div class="hero-actions">
+                        <a href="#books" class="btn btn--primary">Смотреть книги</a>
+                        <a href="#about" class="btn btn--text">Об авторе →</a>
                     </div>
                 </div>
             </div>
-            <div class="scanner-line container" aria-hidden="true"></div>
+            <div class="hero-scroll" aria-hidden="true">
+                <span>Листай вниз</span>
+                <i></i>
+            </div>
         </section>
 
-        <section class="books" id="books" aria-labelledby="books-title">
+        <!-- BOOKS -->
+        <section class="books section" id="books" aria-labelledby="books-title">
             <div class="container">
-                <header class="section-header" data-reveal>
+                <header class="section-head" data-reveal>
                     <span class="section-tag">Библиотека</span>
-                    <h2 id="books-title" class="section-title">Произведения</h2>
+                    <h2 id="books-title" class="section-title">Книги</h2>
                 </header>
-
-                <div class="books-list" data-reveal>
+                <div class="books-grid" data-reveal>
                     <article class="book-card" data-book="niko">
-                        <div class="book-card-cover">
-                            <img src="img/1.png" alt="Обложка НИКО" loading="lazy">
+                        <div class="book-cover-wrap">
+                            <img src="img/1.png" alt="НИКО — обложка" loading="lazy" class="book-cover">
+                            <div class="book-overlay">
+                                <button class="btn btn--small" data-open-book="book-niko">Подробнее</button>
+                            </div>
                         </div>
-                        <div class="book-card-content">
-                            <h3 class="book-card-title">НИКО</h3>
-                            <p class="book-card-genre">Киберпанк · Триллер</p>
-                            <p class="book-card-desc">Музыкант Николос обнаруживает, что его жизнь — лишь череда чужих сценариев. После аварии грань между реальностью и пентхаусом с ангельскими крыльями окончательно стирается.</p>
-                            <button type="button" class="book-card-link" data-open-book="book-niko">Читать подробнее</button>
+                        <div class="book-body">
+                            <span class="book-genre">Киберпанк · Триллер</span>
+                            <h3 class="book-title">НИКО</h3>
+                            <p class="book-excerpt">Музыкант Николос обнаруживает, что его жизнь — лишь череда чужих сценариев. После аварии грань между реальностью и пентхаусом с ангельскими крыльями окончательно стирается.</p>
                         </div>
                     </article>
 
                     <article class="book-card" data-book="pis">
-                        <div class="book-card-cover">
-                            <img src="img/6.jpg" alt="Обложка Писательский рубеж" loading="lazy">
+                        <div class="book-cover-wrap">
+                            <img src="img/6.jpg" alt="Писательский рубеж — обложка" loading="lazy" class="book-cover">
+                            <div class="book-overlay">
+                                <button class="btn btn--small" data-open-book="book-pis">Подробнее</button>
+                            </div>
                         </div>
-                        <div class="book-card-content">
-                            <h3 class="book-card-title">Писательский рубеж</h3>
-                            <p class="book-card-genre">Мистика</p>
-                            <p class="book-card-desc">Итан пытается пробиться в мир большой литературы. Встреча с загадочным Касторпом в ночном Вашингтоне превращается в игру на выживание с самой системой.</p>
-                            <button type="button" class="book-card-link" data-open-book="book-pis">Читать подробнее</button>
+                        <div class="book-body">
+                            <span class="book-genre">Мистика</span>
+                            <h3 class="book-title">Писательский рубеж</h3>
+                            <p class="book-excerpt">Итан пытается пробиться в мир большой литературы. Встреча с загадочным Касторпом в ночном Вашингтоне превращается в игру на выживание с самой системой.</p>
                         </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <section class="book-detail" id="book-niko" aria-labelledby="book-niko-title" hidden>
+        <!-- BOOK DETAIL: НИКО -->
+        <section class="book-detail section section--dark" id="book-niko" aria-labelledby="book-niko-title" hidden>
             <div class="container">
-                <button type="button" class="btn btn--outline" data-close-books>← К списку книг</button>
-                <header class="section-header" data-reveal>
-                    <h2 id="book-niko-title" class="section-title">НИКО</h2>
-                </header>
-                <div class="book-main">
-                    <div class="book-cover-large"><img src="img/1.png" alt="НИКО"></div>
-                    <dl class="book-details">
-                        <div class="detail-row"><dt>Жанр</dt><dd>Киберпанк, Психологический триллер</dd></div>
-                        <div class="detail-row"><dt>Форматы</dt><dd>PDF</dd></div>
-                    </dl>
-                </div>
-                <div class="book-formats">
-                    <a href="PDF/НИКО.pdf" class="format-download" download>Скачать PDF</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="book-detail" id="book-pis" aria-labelledby="book-pis-title" hidden>
-            <div class="container">
-                <button type="button" class="btn btn--outline" data-close-books>← К списку книг</button>
-                <header class="section-header" data-reveal>
-                    <h2 id="book-pis-title" class="section-title">Писательский рубеж</h2>
-                </header>
-                <div class="book-main">
-                    <div class="book-cover-large"><img src="img/6.jpg" alt="Писательский рубеж"></div>
-                    <dl class="book-details">
-                        <div class="detail-row"><dt>Жанр</dt><dd>Городская мистика</dd></div>
-                        <div class="detail-row"><dt>Форматы</dt><dd>DOCX, FB2</dd></div>
-                    </dl>
-                </div>
-                <div class="book-formats">
-                    <a href="storage/Писательский-рубеж.fb2" class="format-download" download>Скачать FB2</a>
-                    <a href="files/Писательский-рубеж.docx" class="format-download" download>Скачать DOCX</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="news" id="news" aria-labelledby="news-title">
-            <div class="container">
-                <header class="section-header">
-                    <span class="section-tag">Хроника</span>
-                    <h2 id="news-title" class="section-title">Последние новости</h2>
-                </header>
-                <article class="news-card">
-                    <div class="news-content">
-                        <time class="news-date">10 ноября 2026</time>
-                        <h3>Начата работа над вёрсткой под формат A5</h3>
-                        <p>Подготавливаем финальную версию для печати.</p>
+                <a href="#books" class="back-link" data-close-books>← Назад к книгам</a>
+                <div class="book-split">
+                    <div class="book-split-cover">
+                        <img src="img/1.png" alt="НИКО">
                     </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="about" id="about" aria-labelledby="about-title">
-            <div class="container">
-                <div class="about-grid">
-                    <div class="author-portrait"><img src="img/authorico.jpg" alt="Александр Люмсберг"></div>
-                    <div class="bio-text">
-                        <h2 id="about-title" class="section-title">Александр Люмсберг</h2>
-                        <p>Work in Progress.</p>
-                        <div class="author-links">
-                            <a href="https://instagram.com/gooselovesuckinglemons" class="author-link" target="_blank">Instagram</a>
-                            <a href="mailto:lnpscoop@gmail.com" class="author-link">lnpscoop@gmail.com</a>
-                            <a href="https://t.me/GooseLoveSuckingLemons" class="author-link" target="_blank">Telegram</a>
+                    <div class="book-split-content">
+                        <span class="book-tag">Киберпанк · Психологический триллер</span>
+                        <h2 id="book-niko-title" class="detail-title">НИКО</h2>
+                        <p>Музыкант Николос живёт в мире, где каждый его поступок предопределён скрытыми сценариями. После аварии он погружается в пространство между реальностью и воображаемым пентхаусом с ангельскими крыльями — и понять, где конец иллюзии, а где начало подлинного «я», становится невозможным.</p>
+                        <dl class="book-meta">
+                            <div class="meta-row"><dt>Формат</dt><dd>PDF</dd></div>
+                            <div class="meta-row"><dt>Страниц</dt><dd>—</dd></div>
+                        </dl>
+                        <div class="book-formats">
+                            <a href="PDF/НИКО.pdf" class="btn btn--outline" download>Скачать PDF</a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="cta" id="contact">
-            <div class="container cta-content">
-                <h2>Рассылка</h2>
-                <form class="cta-form" id="cta-form">
-                    <input type="email" placeholder="Email" required>
-                    <button type="submit" class="btn btn--primary">Подписаться</button>
-                </form>
+        <!-- BOOK DETAIL: Писательский рубеж -->
+        <section class="book-detail section section--dark" id="book-pis" aria-labelledby="book-pis-title" hidden>
+            <div class="container">
+                <a href="#books" class="back-link" data-close-books>← Назад к книгам</a>
+                <div class="book-split">
+                    <div class="book-split-cover">
+                        <img src="img/6.jpg" alt="Писательский рубеж">
+                    </div>
+                    <div class="book-split-content">
+                        <span class="book-tag">Городская мистика</span>
+                        <h2 id="book-pis-title" class="detail-title">Писательский рубеж</h2>
+                        <p>Итан — начинающий автор, застрявший в ритме маленького города и больших амбиций. Одна ночь в Вашингтоне, встреча с загадочным Касторпом и игра, в которой правила пишет сама система. Роман о том, как трудно пробиться, когда мир против тебя.</p>
+                        <dl class="book-meta">
+                            <div class="meta-row"><dt>Форматы</dt><dd>DOCX, FB2</dd></div>
+                        </dl>
+                        <div class="book-formats">
+                            <a href="storage/Писательский-рубеж.fb2" class="btn btn--outline" download>Скачать FB2</a>
+                            <a href="files/Писательский-рубеж.docx" class="btn btn--outline" download>Скачать DOCX</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWS -->
+        <section class="news section" id="news" aria-labelledby="news-title">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <span class="section-tag">Хроника</span>
+                    <h2 id="news-title" class="section-title">Последние новости</h2>
+                </header>
+                <div class="news-list" data-reveal>
+                    <article class="news-item">
+                        <time class="news-date" datetime="2026-11-10">10 ноября 2026</time>
+                        <h3 class="news-item-title">Начата работа над форматом A5</h3>
+                        <p>Подготавливаем финальную версию для печати. Физические книги будут доступны в ближайшее время.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about section section--dark" id="about" aria-labelledby="about-title">
+            <div class="container">
+                <div class="about-grid" data-reveal>
+                    <div class="author-photo-wrap">
+                        <img src="img/authorico.jpg" alt="Александр Люмсберг" class="author-photo">
+                    </div>
+                    <div class="author-bio">
+                        <span class="section-tag">Об авторе</span>
+                        <h2 id="about-title" class="section-title" style="margin-bottom:1rem;">Александр Люмсберг</h2>
+                        <p>Work in Progress.</p>
+                        <div class="author-socials">
+                            <a href="https://instagram.com/gooselovesuckinglemons" class="social-link" target="_blank">Instagram</a>
+                            <a href="mailto:lnpscoop@gmail.com" class="social-link">Email</a>
+                            <a href="https://t.me/GooseLoveSuckingLemons" class="social-link" target="_blank">Telegram</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA / NEWSLETTER -->
+        <section class="cta section" id="contact" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="cta-box" data-reveal>
+                    <h2 id="cta-title" class="section-title">Рассылка</h2>
+                    <p>Узнавай о новых книгах первым. Никакого спама — только важное.</p>
+                    <form class="cta-form" id="cta-form" novalidate>
+                        <label for="cta-email" class="visually-hidden">Email</label>
+                        <input type="email" id="cta-email" name="email" placeholder="Твой email" required autocomplete="email">
+                        <button type="submit" class="btn btn--primary">Подписаться</button>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Александр Люмсберг.</p>
+    <footer class="site-footer" role="contentinfo">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Александр Люмсберг</p>
         </div>
     </footer>
 
-    <div class="modal" id="modal" hidden>
+    <!-- MODAL -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
         <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <button class="modal-close">&times;</button>
-            <p>Вы успешно подписались.</p>
+        <div class="modal-dialog">
+            <button class="modal-close" aria-label="Закрыть">&times;</button>
+            <h3 id="modal-title" class="modal-title">Вы подписаны</h3>
+            <p>Спасибо. Буду держать в курсе.</p>
         </div>
     </div>
 
